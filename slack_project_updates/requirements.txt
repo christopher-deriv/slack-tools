@@ -1,0 +1,4 @@
+slack-sdk>=3.0.0
+python-dotenv>=1.0.0
+google-genai
+# Specify versions that are known to be compatible or recent

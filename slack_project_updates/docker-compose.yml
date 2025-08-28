@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  project-catchup-script:
+    build: .
+    container_name: slack_project_bot
+    # This service is intended for one-off runs, typically triggered by cron.
+    # It will execute the CMD from the Dockerfile (python slack_bot.py) and then exit.
+    env_file:
+      - .env # Loads environment variables from .env file
+    volumes:
+      - ./logs:/app/logs # Persist logs outside the container (optional)
+    # To run this (e.g., from a host cron job):
+    # docker-compose run --rm project-catchup-script
+
+# Note on cron jobs with Docker:
+# The host machine's cron can trigger 'docker-compose run --rm project-catchup-script'.
+# Example crontab entry (run at 1 AM on the 1st of every month):
+# 0 1 1 * * cd /path/to/your/slack_2x2_creator && /usr/local/bin/docker-compose run --rm project-catchup-script >> /var/log/slack_2x2_cron.log 2>&1
+# Adjust paths as necessary.
